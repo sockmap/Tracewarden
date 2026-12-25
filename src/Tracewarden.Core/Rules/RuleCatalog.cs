@@ -36,7 +36,7 @@ public static class RuleCatalog
             "The command does not lead to a file that Tracewarden can find and check.",
             FileRules.Unidentified),
 
-        new("TW201", "Runs from a folder any user can write to", 10,
+        new("TW201", "Runs from a user profile folder", 10,
             "A program in a profile folder can be replaced without administrator rights.",
             LocationRules.UserWritable),
         new("TW202", "Runs from a temporary or shared folder", 35,

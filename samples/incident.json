@@ -597,7 +597,7 @@
       "findings": [
         {
           "ruleId": "TW201",
-          "title": "Runs from a folder any user can write to",
+          "title": "Runs from a user profile folder",
           "points": 10,
           "reason": "C:\\Users\\robin\\AppData\\Local\\Pebble\\pebble.exe is inside a user profile."
         }
