@@ -13,3 +13,8 @@ TestResults/
 .env.*
 *.log
 *.tsbuildinfo
+snapshot-*.json
+snapshot-*.html
+diff-*.json
+diff-*.html
+report-*.html
