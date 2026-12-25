@@ -24,7 +24,7 @@ For each entry it finds the real target. It looks behind `rundll32`, `regsvr32`,
 
 ## Build
 
-You need Windows 10 or 11 (x64), the .NET 8 SDK, and Node.js 22.12 or later. The report page is built first because the program embeds it.
+You need Windows 10 or 11 (x64), the .NET 8 SDK, and Node.js with npm (tested with Node.js 26). The report page is built first because the program embeds it.
 
 ```powershell
 cd ui
