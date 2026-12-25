@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AssemblyName>tracewarden</AssemblyName>
+    <RootNamespace>Tracewarden.Cli</RootNamespace>
+    <ReportTemplate>$(MSBuildThisFileDirectory)..\..\ui\dist\index.html</ReportTemplate>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(ReportTemplate)" LogicalName="report.html" Condition="Exists('$(ReportTemplate)')" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Tracewarden.Core\Tracewarden.Core.csproj" />
+    <ProjectReference Include="..\Tracewarden.Windows\Tracewarden.Windows.csproj" />
+  </ItemGroup>
+  <Target Name="RequireReportTemplate" BeforeTargets="PrepareForBuild" Condition="!Exists('$(ReportTemplate)')">
+    <Error Text="The report template is missing. Run 'npm ci' and 'npm run build' in the ui folder first." />
+  </Target>
+</Project>
