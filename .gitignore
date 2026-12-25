@@ -1,0 +1,15 @@
+bin/
+obj/
+node_modules/
+dist/
+artifacts/
+tracewarden-output/
+TestResults/
+*.user
+.vs/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+*.tsbuildinfo
