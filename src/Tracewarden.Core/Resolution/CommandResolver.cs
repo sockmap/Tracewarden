@@ -317,8 +317,9 @@ public sealed partial class CommandResolver(MachineContext machine, IFileSource 
         return PathRules.HasExtension(normalized) || !files.Exists(withExtension) ? null : withExtension;
     }
 
-    private static string RundllLibrary(string arguments)
+    private static string RundllLibrary(string commandLine)
     {
+        var arguments = RundllOptionPattern().Replace(commandLine, string.Empty);
         if (arguments.StartsWith('"'))
         {
             var end = arguments.IndexOf('"', 1);
@@ -342,6 +343,9 @@ public sealed partial class CommandResolver(MachineContext machine, IFileSource 
 
     [GeneratedRegex(@"(?:^|\s)/[ckr]\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
     private static partial Regex CommandShellPattern();
+
+    [GeneratedRegex(@"^(?:\s*/\w+\s+)+")]
+    private static partial Regex RundllOptionPattern();
 
     [GeneratedRegex(@"^(?:\s*--\S+)+\s*", RegexOptions.IgnoreCase)]
     private static partial Regex ConhostPattern();

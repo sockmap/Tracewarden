@@ -54,6 +54,7 @@ public sealed class CommandResolverTests
 
     [Theory]
     [InlineData(@"rundll32.exe C:\Tools\lib.dll,Start")]
+    [InlineData(@"rundll32.exe /d C:\Tools\lib.dll,Start")]
     [InlineData("rundll32.exe \"C:\\Tools\\lib.dll\",Start 1")]
     [InlineData(@"C:\Windows\System32\regsvr32.exe /s C:\Tools\lib.dll")]
     [InlineData(@"cmd.exe /c rundll32 C:\Tools\lib.dll,Start")]
