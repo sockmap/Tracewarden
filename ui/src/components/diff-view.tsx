@@ -24,7 +24,7 @@ export function DiffView({ diff }: { diff: Diff }) {
   const groups = groupChanges(diff);
   const filled = groups.filter((group) => group.items.length > 0);
   return (
-    <main className="mx-auto -mt-4 max-w-5xl px-4 pb-16 sm:px-8">
+    <main className="mx-auto -mt-4 max-w-7xl px-4 pb-16 sm:px-8">
       <section aria-label="Changes by kind" className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
           {groups.map(({ title, icon: GroupIcon, items }) => (
@@ -77,7 +77,7 @@ export function DiffView({ diff }: { diff: Diff }) {
 function RowNote({ item }: { item: OpenedEntry }) {
   const text = item.changes
     ? `Changed: ${item.changes.map((change) => change.field).join(", ")}`
-    : (item.note ?? item.entry.findings.map((finding) => finding.title).join(". "));
+    : (item.note ?? item.entry.findings.map((finding) => finding.title).map((title) => `${title}.`).join(" "));
   return text ? <span className="mt-0.5 block text-sm">{text}</span> : null;
 }
 

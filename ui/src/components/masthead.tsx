@@ -1,5 +1,5 @@
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import mark from "@/mark.svg";
 import type { Theme } from "@/lib/theme";
 
@@ -35,7 +35,14 @@ export function Masthead({ theme, onToggleTheme, children }: MastheadProps) {
 export function Headline({ title, facts }: { title: string; facts: string[] }) {
   return (
     <div className="mt-8">
-      <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-[2.6rem]">{title}</h1>
+      <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-[2.6rem]">
+        {title.split(" ").map((word, index) => (
+          <Fragment key={index}>
+            {index > 0 ? " " : null}
+            <span className="whitespace-nowrap">{word}</span>
+          </Fragment>
+        ))}
+      </h1>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#b4c7bf]">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>

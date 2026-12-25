@@ -14,7 +14,7 @@ const itemClass =
 export function AreaList({ coverage, selected, onSelect }: AreaListProps) {
   const total = coverage.reduce((sum, area) => sum + area.entryCount, 0);
   return (
-    <nav aria-label="Areas" className="grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-0.5">
+    <nav aria-label="Areas" className="grid grid-cols-2 content-start gap-2 lg:grid-cols-1 lg:gap-0.5">
       <button type="button" aria-pressed={selected === null} onClick={() => onSelect(null)} className={`${itemClass} col-span-2 lg:col-span-1`}>
         <span className="flex-1 font-semibold">All areas</span>
         <span className="text-sm tabular-nums text-muted">{total.toLocaleString("en-GB")}</span>
@@ -29,7 +29,7 @@ export function AreaList({ coverage, selected, onSelect }: AreaListProps) {
         >
           <CategoryIcon category={area.category} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold">{categoryLabels[area.category]}</span>
+            <span className="block text-sm font-semibold">{categoryLabels[area.category]}</span>
             {area.status === "complete" ? null : (
               <span className="block truncate text-xs text-muted">{coverageLabels[area.status] ?? area.status}</span>
             )}
