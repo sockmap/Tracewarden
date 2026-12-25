@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "1.0.0.0",
+  "capturedAt": "2026-03-09T08:15:00+00:00",
+  "machine": {
+    "name": "ORCHARD-07",
+    "user": "robin",
+    "operatingSystem": "Windows 10.0.26100.0",
+    "elevated": false
+  },
+  "coverage": [
+    {
+      "category": "runKey",
+      "status": "partial",
+      "entryCount": 3,
+      "gapCount": 2
+    },
+    {
+      "category": "startupFolder",
+      "status": "partial",
+      "entryCount": 1,
+      "gapCount": 1
+    },
+    {
+      "category": "service",
+      "status": "complete",
+      "entryCount": 3,
+      "gapCount": 0
+    },
+    {
+      "category": "driver",
+      "status": "complete",
+      "entryCount": 1,
+      "gapCount": 0
+    },
+    {
+      "category": "scheduledTask",
+      "status": "partial",
+      "entryCount": 2,
+      "gapCount": 1
+    },
+    {
+      "category": "winlogon",
+      "status": "partial",
+      "entryCount": 2,
+      "gapCount": 2
+    },
+    {
+      "category": "imageHijack",
+      "status": "complete",
+      "entryCount": 0,
+      "gapCount": 0
+    },
+    {
+      "category": "wmiSubscription",
+      "status": "complete",
+      "entryCount": 1,
+      "gapCount": 0
+    }
+  ],
+  "gaps": [
+    {
+      "category": "runKey",
+      "location": "HKU\\S-1-5-19",
+      "reason": "accessDenied",
+      "detail": "Access to the registry key is denied."
+    },
+    {
+      "category": "runKey",
+      "location": "HKU\\S-1-5-21-1000-2000-3000-1002",
+      "reason": "notLoaded",
+      "detail": "The registry hive of C:\\Users\\guest is not loaded because that user is not signed in."
+    },
+    {
+      "category": "startupFolder",
+      "location": "C:\\Users\\guest\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+      "reason": "accessDenied",
+      "detail": "This account may not list the folder."
+    },
+    {
+      "category": "scheduledTask",
+      "location": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree",
+      "reason": "accessDenied",
+      "detail": "The task cache could not be read, so tasks that Task Scheduler hides from this account cannot be counted."
+    },
+    {
+      "category": "winlogon",
+      "location": "HKU\\S-1-5-19",
+      "reason": "accessDenied",
+      "detail": "Access to the registry key is denied."
+    },
+    {
+      "category": "winlogon",
+      "location": "HKU\\S-1-5-21-1000-2000-3000-1002",
+      "reason": "notLoaded",
+      "detail": "The registry hive of C:\\Users\\guest is not loaded because that user is not signed in."
+    }
+  ],
+  "entries": [
+    {
+      "id": "820500e00fc400d42decacd6",
+      "category": "service",
+      "name": "ScannerHelper",
+      "location": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\ScannerHelper",
+      "command": "C:\\Program Files\\Scanner Tools\\bin\\scanhelper.exe",
+      "state": "enabled",
+      "principal": "LocalSystem",
+      "trigger": "Automatic",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Program Files\\Scanner Tools\\bin\\scanhelper.exe",
+        "sha256": "36ec96acdc2d94b05f7ed4409e692e74d1994cf586994077c013af656fc66745",
+        "size": 14,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "notSigned",
+          "publisher": null,
+          "source": null,
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 40,
+      "level": "review",
+      "findings": [
+        {
+          "ruleId": "TW102",
+          "title": "Target is not signed",
+          "points": 20,
+          "reason": "scanhelper.exe has no embedded signature and is not listed in a Windows catalog."
+        },
+        {
+          "ruleId": "TW306",
+          "title": "Service path has spaces and no quotes",
+          "points": 20,
+          "reason": "The service path \u0022C:\\Program Files\\Scanner Tools\\bin\\scanhelper.exe\u0022 is not in quotes."
+        }
+      ],
+      "details": {
+        "Service type": "0x10"
+      }
+    },
+    {
+      "id": "ce7e2f40144bb9178e34ee79",
+      "category": "runKey",
+      "name": "Stylus Tray",
+      "location": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "command": "\u0022C:\\Program Files\\Stylus\\tray.exe\u0022",
+      "state": "enabled",
+      "principal": "Any user who signs in",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Program Files\\Stylus\\tray.exe",
+        "sha256": "4410ee33405c692540ca21642ad16d0668fc4b840eb4e0b13569ab46f6b8009c",
+        "size": 10,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "expired",
+          "publisher": "Stylus Devices",
+          "source": "Embedded",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 35,
+      "level": "review",
+      "findings": [
+        {
+          "ruleId": "TW104",
+          "title": "Signature is not trusted",
+          "points": 35,
+          "reason": "The certificate of Stylus Devices has expired and the signature has no valid timestamp."
+        }
+      ],
+      "details": {}
+    },
+    {
+      "id": "7231be4d9f9f2626cb595622",
+      "category": "runKey",
+      "name": "OldSync",
+      "location": "HKU\\S-1-5-21-1000-2000-3000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "command": "C:\\Program Files\\OldSync\\sync.exe /start",
+      "state": "enabled",
+      "principal": "robin",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "missing",
+        "path": "C:\\Program Files\\OldSync\\sync.exe",
+        "sha256": null,
+        "size": null,
+        "modifiedAt": null,
+        "signature": {
+          "status": "notChecked",
+          "publisher": null,
+          "source": null,
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 15,
+      "level": "notice",
+      "findings": [
+        {
+          "ruleId": "TW101",
+          "title": "Target file is missing",
+          "points": 15,
+          "reason": "C:\\Program Files\\OldSync\\sync.exe does not exist."
+        }
+      ],
+      "details": {}
+    },
+    {
+      "id": "f586b6932c79c79748e6e7f3",
+      "category": "runKey",
+      "name": "Pebble",
+      "location": "HKU\\S-1-5-21-1000-2000-3000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "command": "\u0022C:\\Users\\robin\\AppData\\Local\\Pebble\\pebble.exe\u0022 --autostart",
+      "state": "enabled",
+      "principal": "robin",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Users\\robin\\AppData\\Local\\Pebble\\pebble.exe",
+        "sha256": "4ecda7e56fe3c2415dcd8afe11ded7158245c13dbdd511d281e63548fc9ded48",
+        "size": 10,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Pebble Chat Inc",
+          "source": "Embedded",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 10,
+      "level": "notice",
+      "findings": [
+        {
+          "ruleId": "TW201",
+          "title": "Runs from a folder any user can write to",
+          "points": 10,
+          "reason": "C:\\Users\\robin\\AppData\\Local\\Pebble\\pebble.exe is inside a user profile."
+        }
+      ],
+      "details": {}
+    },
+    {
+      "id": "18ba6ca7dfe839df061a4555",
+      "category": "startupFolder",
+      "name": "Notes.lnk",
+      "location": "C:\\Users\\robin\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+      "command": "\u0022C:\\Program Files\\Larkspur Notes\\notes.exe\u0022 --tray",
+      "state": "enabled",
+      "principal": "robin",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Program Files\\Larkspur Notes\\notes.exe",
+        "sha256": "7e2d80d6b7d0b98bb9e811df1f9ea470d113b5b9e7d33e23ebf37a46ee7d0d0f",
+        "size": 9,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Larkspur Software Ltd",
+          "source": "Embedded",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Shortcut": "C:\\Users\\robin\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Notes.lnk"
+      }
+    },
+    {
+      "id": "3395296813ff8cb580467fa0",
+      "category": "service",
+      "name": "FernhillBackup",
+      "location": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\FernhillBackup",
+      "command": "\u0022C:\\Program Files\\Fernhill Backup\\agent.exe\u0022 --service",
+      "state": "enabled",
+      "principal": "LocalSystem",
+      "trigger": "Automatic",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Program Files\\Fernhill Backup\\agent.exe",
+        "sha256": "eb54fa5a3203d74bf10b14b733b7623a1b3c4d78cec91fc66238392f4cd8e8b5",
+        "size": 9,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Fernhill Systems GmbH",
+          "source": "Embedded",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Service type": "0x10"
+      }
+    },
+    {
+      "id": "9eeb113e47eb750cace420bd",
+      "category": "service",
+      "name": "CleanSvc",
+      "location": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\CleanSvc",
+      "command": "%SystemRoot%\\System32\\svchost.exe -k netsvcs -p",
+      "state": "enabled",
+      "principal": "LocalSystem",
+      "trigger": "Automatic",
+      "hostProgram": "C:\\Windows\\System32\\svchost.exe",
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Windows\\System32\\cleansvc.dll",
+        "sha256": "2911034e3965a1873f399e6f28333fdc64a4df83881cf2975b1eb6819b245ba3",
+        "size": 40,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Microsoft Windows",
+          "source": "Catalog",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Service type": "0x20"
+      }
+    },
+    {
+      "id": "7c7da5b4c45630b729488bed",
+      "category": "driver",
+      "name": "disk",
+      "location": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\disk",
+      "command": "System32\\drivers\\disk.sys",
+      "state": "enabled",
+      "principal": "Windows kernel",
+      "trigger": "Boot loader",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Windows\\System32\\drivers\\disk.sys",
+        "sha256": "e540c0684b5f29d4eab658061b1998280fc1efe38c97c6fa4f6ef41b05f38e44",
+        "size": 44,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Microsoft Windows",
+          "source": "Catalog",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Service type": "0x1"
+      }
+    },
+    {
+      "id": "0cecc0c7ab44dee48c42ba75",
+      "category": "scheduledTask",
+      "name": "Update",
+      "location": "\\Larkspur",
+      "command": "C:\\Program Files\\Larkspur Notes\\notes.exe --check-updates",
+      "state": "enabled",
+      "principal": "S-1-5-18",
+      "trigger": "On a schedule",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Program Files\\Larkspur Notes\\notes.exe",
+        "sha256": "7e2d80d6b7d0b98bb9e811df1f9ea470d113b5b9e7d33e23ebf37a46ee7d0d0f",
+        "size": 9,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Larkspur Software Ltd",
+          "source": "Embedded",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {}
+    },
+    {
+      "id": "9ebf2b214d64905fdd3a9903",
+      "category": "scheduledTask",
+      "name": "Tidy",
+      "location": "\\Microsoft\\Windows\\Maintenance",
+      "command": "COM {0A5C1E70-9B1F-4C8E-8D55-3F1E5B7C2A10}: C:\\Windows\\System32\\maint.dll",
+      "state": "enabled",
+      "principal": "S-1-5-18",
+      "trigger": "On a schedule",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Windows\\System32\\maint.dll",
+        "sha256": "28a83915c4517e0793cf31318aa257275332906224084fcb6ebb8cfb983a60b1",
+        "size": 37,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Microsoft Windows",
+          "source": "Catalog",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "COM class": "{0A5C1E70-9B1F-4C8E-8D55-3F1E5B7C2A10}"
+      }
+    },
+    {
+      "id": "d9a55b3baaf6ae8fef463287",
+      "category": "winlogon",
+      "name": "Shell",
+      "location": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "command": "explorer.exe",
+      "state": "enabled",
+      "principal": "Any user who signs in",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Windows\\explorer.exe",
+        "sha256": "81085c7a524fb72c6d425db61f99e1deae38537f99d47a4d68d3bd08d1d3bd46",
+        "size": 31,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Microsoft Windows",
+          "source": "Catalog",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Registry value": "Shell"
+      }
+    },
+    {
+      "id": "e3a6e65877f8a5eb422c2268",
+      "category": "winlogon",
+      "name": "Userinit",
+      "location": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "command": "C:\\Windows\\system32\\userinit.exe",
+      "state": "enabled",
+      "principal": "Any user who signs in",
+      "trigger": "At sign-in",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "present",
+        "path": "C:\\Windows\\system32\\userinit.exe",
+        "sha256": "50565551bec3465b3d5da2e06e6e4d1569a59b149757c8af3987dba3b98a0fc7",
+        "size": 40,
+        "modifiedAt": "2026-03-04T09:30:00+00:00",
+        "signature": {
+          "status": "trusted",
+          "publisher": "Microsoft Windows",
+          "source": "Catalog",
+          "detail": null
+        },
+        "note": null
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Registry value": "Userinit"
+      }
+    },
+    {
+      "id": "336bdae425f2dbef47e8dc75",
+      "category": "wmiSubscription",
+      "name": "SCM Event Log Consumer",
+      "location": "root\\subscription",
+      "command": "NTEventLogEventConsumer",
+      "state": "enabled",
+      "principal": "LocalSystem",
+      "trigger": "On a WMI event",
+      "hostProgram": null,
+      "decodedCommand": null,
+      "target": {
+        "status": "notApplicable",
+        "path": null,
+        "sha256": null,
+        "size": null,
+        "modifiedAt": null,
+        "signature": {
+          "status": "notChecked",
+          "publisher": null,
+          "source": null,
+          "detail": null
+        },
+        "note": "The entry does not start a separate file."
+      },
+      "score": 0,
+      "level": "clear",
+      "findings": [],
+      "details": {
+        "Consumer type": "NTEventLogEventConsumer",
+        "Event filter": "SCM Event Log Consumer Filter",
+        "Event query": "select * from MSFT_SCMEventLogEvent"
+      }
+    }
+  ]
+}

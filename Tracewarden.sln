@@ -9,6 +9,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracewarden.Core", "src\Tra
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracewarden.Windows", "src\Tracewarden.Windows\Tracewarden.Windows.csproj", "{8E8FA34A-6623-469A-AFF3-34470EED94F4}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9187951A-2D84-4CAF-958F-CD9858E6D590}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracewarden.Fixtures", "tests\Tracewarden.Fixtures\Tracewarden.Fixtures.csproj", "{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{35ECEE6E-F2A8-43D0-9619-2186BF2BB039}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracewarden.Samples", "tools\Tracewarden.Samples\Tracewarden.Samples.csproj", "{E68278F4-FACA-4B8A-A628-1AC4A2C17080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracewarden.Tests", "tests\Tracewarden.Tests\Tracewarden.Tests.csproj", "{4853F07B-DA89-4CB5-A8F6-1050E9A17240}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,9 +36,24 @@ Global
 		{8E8FA34A-6623-469A-AFF3-34470EED94F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E8FA34A-6623-469A-AFF3-34470EED94F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E8FA34A-6623-469A-AFF3-34470EED94F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68278F4-FACA-4B8A-A628-1AC4A2C17080}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68278F4-FACA-4B8A-A628-1AC4A2C17080}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68278F4-FACA-4B8A-A628-1AC4A2C17080}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68278F4-FACA-4B8A-A628-1AC4A2C17080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4853F07B-DA89-4CB5-A8F6-1050E9A17240}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4853F07B-DA89-4CB5-A8F6-1050E9A17240}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4853F07B-DA89-4CB5-A8F6-1050E9A17240}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4853F07B-DA89-4CB5-A8F6-1050E9A17240}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{950C5469-29BD-4F6F-B043-72C6F7D639E6} = {7E5CAF7D-F08C-4C61-9552-22D609011B71}
 		{8E8FA34A-6623-469A-AFF3-34470EED94F4} = {7E5CAF7D-F08C-4C61-9552-22D609011B71}
+		{EB1E8AFF-AC67-44C8-BEDA-1F09569247B7} = {9187951A-2D84-4CAF-958F-CD9858E6D590}
+		{E68278F4-FACA-4B8A-A628-1AC4A2C17080} = {35ECEE6E-F2A8-43D0-9619-2186BF2BB039}
+		{4853F07B-DA89-4CB5-A8F6-1050E9A17240} = {9187951A-2D84-4CAF-958F-CD9858E6D590}
 	EndGlobalSection
 EndGlobal
