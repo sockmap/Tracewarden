@@ -16,6 +16,7 @@ public sealed record EntryDraft
     public string? PayloadPath { get; init; }
     public string? WorkingDirectory { get; init; }
     public string? Profile { get; init; }
+    public string? UnidentifiedNote { get; init; }
     public bool RunsPrivileged { get; init; }
     public bool IsFileReference { get; init; }
     public IReadOnlyDictionary<string, string> Details { get; init; } = new Dictionary<string, string>();
@@ -52,6 +53,7 @@ public static class DetailNames
     public const string Query = "Event query";
     public const string Script = "Script text";
     public const string HijackKind = "Hijack kind";
+    public const string ServiceLibrary = "Service library";
     public const string ComClass = "COM class";
     public const string ComOverride = "Per-user COM override";
 }

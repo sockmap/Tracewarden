@@ -18,7 +18,7 @@ public sealed partial class ServiceCollector(MachineContext machine, IRegistrySo
     public CollectorResult Collect()
     {
         var result = new CollectorResult();
-        var root = registry.ReadOrReport(Root, EntryCategory.Service, result);
+        var root = ReadServiceOrDriverKey(Root, result);
         if (root is null)
         {
             result.NothingReadable = true;
@@ -28,7 +28,7 @@ public sealed partial class ServiceCollector(MachineContext machine, IRegistrySo
         var keys = root.SubKeys.ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var name in root.SubKeys)
         {
-            var data = registry.ReadOrReport(Root.Child(name), EntryCategory.Service, result);
+            var data = ReadServiceOrDriverKey(Root.Child(name), result);
             if (data?.Number("Type") is { } type)
             {
                 AddService(new ServiceKey(name, type, data), keys, result);
@@ -36,6 +36,14 @@ public sealed partial class ServiceCollector(MachineContext machine, IRegistrySo
         }
 
         return result;
+    }
+
+    private RegistryKeyData? ReadServiceOrDriverKey(RegistryPath path, CollectorResult result)
+    {
+        var known = result.Gaps.Count;
+        var data = registry.ReadOrReport(path, EntryCategory.Service, result);
+        result.Gaps.AddRange(result.Gaps.Skip(known).Select(gap => gap with { Category = EntryCategory.Driver }).ToList());
+        return data;
     }
 
     private void AddService(ServiceKey service, HashSet<string> keys, CollectorResult result)
@@ -97,23 +105,32 @@ public sealed partial class ServiceCollector(MachineContext machine, IRegistrySo
     {
         var account = service.Data.Text("ObjectName");
         var principal = string.IsNullOrWhiteSpace(account) ? DefaultAccount(service.Type) : account;
-        return CreateBase(service, EntryCategory.Service, command) with
+        var draft = CreateBase(service, EntryCategory.Service, command) with
         {
             Principal = principal,
             RunsPrivileged = principal.Equals("LocalSystem", StringComparison.OrdinalIgnoreCase),
-            PayloadPath = ServiceLibrary(service, command, template, result),
         };
+        if (!SharedHostPattern().IsMatch(command))
+        {
+            return draft;
+        }
+
+        var library = ServiceLibrary(service, template, result);
+        return library is not null
+            ? draft with { PayloadPath = library }
+            : draft with
+            {
+                Details = new Dictionary<string, string>(draft.Details)
+                {
+                    [DetailNames.ServiceLibrary] = "Not identified. Only the shared host svchost.exe was checked.",
+                },
+            };
     }
 
     private static string DefaultAccount(int type) => (type & 0x40) != 0 ? "Signed-in user" : "LocalSystem";
 
-    private string? ServiceLibrary(ServiceKey service, string command, string? template, CollectorResult result)
+    private string? ServiceLibrary(ServiceKey service, string? template, CollectorResult result)
     {
-        if (!command.Contains("svchost", StringComparison.OrdinalIgnoreCase))
-        {
-            return null;
-        }
-
         var own = registry.ReadOrReport(Root.Child(service.Name).Child("Parameters"), EntryCategory.Service, result)?.Text("ServiceDll")
             ?? service.Data.Text("ServiceDll");
         return own is null && template is not null
@@ -177,6 +194,9 @@ public sealed partial class ServiceCollector(MachineContext machine, IRegistrySo
     };
 
     private sealed record ServiceKey(string Name, int Type, RegistryKeyData Data);
+
+    [GeneratedRegex(@"(?:^|[\\/""])svchost(?:\.exe)?(?:$|[\s""])", RegexOptions.IgnoreCase)]
+    private static partial Regex SharedHostPattern();
 
     [GeneratedRegex("^(.+)_[0-9a-f]+$", RegexOptions.IgnoreCase)]
     private static partial Regex InstancePattern();

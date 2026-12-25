@@ -38,7 +38,7 @@ public sealed class Auditor(AuditSources sources, TimeProvider clock)
             .SelectMany(result => result.Entries)
             .Where(draft => categories.Contains(draft.Category))
             .ToList();
-        var gaps = results.SelectMany(result => result.Gaps).Distinct().ToList();
+        var gaps = results.SelectMany(result => result.Gaps).Where(gap => categories.Contains(gap.Category)).Distinct().ToList();
         var entries = AssignIds(drafts, Examine(drafts, cancellation));
 
         return new Snapshot
@@ -78,7 +78,7 @@ public sealed class Auditor(AuditSources sources, TimeProvider clock)
     {
         foreach (var category in collector.Categories.Where(categories.Contains))
         {
-            var gaps = result.Gaps.Distinct().Count();
+            var gaps = result.Gaps.Distinct().Count(gap => gap.Category == category);
             var status = result.NothingReadable
                 ? CoverageStatus.Unavailable
                 : gaps > 0 ? CoverageStatus.Partial : CoverageStatus.Complete;
@@ -135,6 +135,7 @@ public sealed class Auditor(AuditSources sources, TimeProvider clock)
         {
             ResolutionKind.File => evidence[command.Target!],
             ResolutionKind.NetworkPath => WithoutFile(TargetStatus.NetworkPath, command.Target, "Network files are never opened."),
+            ResolutionKind.Inline when draft.UnidentifiedNote is not null => WithoutFile(TargetStatus.Unresolved, null, draft.UnidentifiedNote),
             ResolutionKind.Inline => WithoutFile(TargetStatus.NotApplicable, null, "The entry does not start a separate file."),
             _ when command.Target is not null && PathRules.IsRooted(command.Target) => UnlocatedFile(command.Target),
             _ => WithoutFile(TargetStatus.Unresolved, command.Target, "No matching file was found in the search path."),

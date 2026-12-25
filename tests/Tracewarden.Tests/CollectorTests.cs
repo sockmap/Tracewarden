@@ -140,6 +140,51 @@ public sealed class CollectorTests
     }
 
     [Fact]
+    public void SaysWhenAServiceLibraryIsUnknown()
+    {
+        _machine.AddService("Closed", @"%SystemRoot%\System32\svchost.exe -k local", 0x20);
+        _machine.Registry.Deny($@"{FixtureMachine.Services}\Closed\Parameters");
+
+        var entry = Single(EntryCategory.Service, "Closed");
+
+        Assert.Equal(@"C:\Windows\System32\svchost.exe", entry.Target.Path);
+        Assert.StartsWith("Not identified", entry.Details[DetailNames.ServiceLibrary], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void CountsGapsForTheAreaTheyBelongTo()
+    {
+        _machine.AddService("Closed", @"C:\Windows\System32\svchost.exe -k local", 0x20);
+        _machine.Registry.Deny($@"{FixtureMachine.Services}\Closed\Parameters");
+        var partial = _machine.Scan().Coverage;
+        _machine.Registry.Deny($@"{FixtureMachine.Services}\Secret");
+        var unknown = _machine.Scan().Coverage;
+
+        Assert.Equal(CoverageStatus.Partial, partial.Single(item => item.Category == EntryCategory.Service).Status);
+        Assert.Equal(CoverageStatus.Complete, partial.Single(item => item.Category == EntryCategory.Driver).Status);
+        Assert.Equal(CoverageStatus.Partial, unknown.Single(item => item.Category == EntryCategory.Driver).Status);
+    }
+
+    [Fact]
+    public void DoesNotMistakeSimilarNamesForTheSharedHost()
+    {
+        _machine.AddService("Ports", @"C:\Tools\SMSvcHost.exe");
+
+        Assert.DoesNotContain(DetailNames.ServiceLibrary, Single(EntryCategory.Service, "Ports").Details.Keys);
+    }
+
+    [Fact]
+    public void SaysWhenAComClassHasNoFile()
+    {
+        _machine.Tasks.Tasks.Add(new RegisteredTask(@"\Packaged", TaskXml.ComHandler("{1}"), true));
+
+        var target = Single(EntryCategory.ScheduledTask, "Packaged").Target;
+
+        Assert.Equal(TargetStatus.Unresolved, target.Status);
+        Assert.Contains("COM class", target.Note, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void SeparatesDriversAndUsesTheDefaultPath()
     {
         _machine.Files.AddWindows(@"C:\Windows\System32\drivers\disk.sys");

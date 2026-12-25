@@ -66,11 +66,6 @@ public static class SnapshotComparer
             .Select(gap => gap.Category)
             .ToHashSet();
         blind.UnionWith(reference.Coverage.Select(item => item.Category).Except(candidate.Coverage.Select(item => item.Category)));
-        if (blind.Contains(EntryCategory.Service))
-        {
-            blind.Add(EntryCategory.Driver);
-        }
-
         return blind;
     }
 

@@ -104,7 +104,12 @@ public sealed class ScheduledTaskCollector(MachineContext machine, IRegistrySour
         var server = userServer ?? machineServer;
         if (server is null)
         {
-            return draft with { Command = $"COM {classId}", LaunchCommand = string.Empty };
+            return draft with
+            {
+                Command = $"COM {classId}",
+                LaunchCommand = string.Empty,
+                UnidentifiedNote = "The COM class names no file in the registry. A service or an app package can provide it.",
+            };
         }
 
         return draft with
