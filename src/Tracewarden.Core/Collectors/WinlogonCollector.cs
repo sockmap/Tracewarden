@@ -51,6 +51,7 @@ public sealed class WinlogonCollector(IRegistrySource registry, UserDirectory us
                 {
                     Category = Category,
                     Name = commands.Count == 1 ? name : $"{name} [{index + 1}]",
+                    IdentityName = $"{name}|{index + 1}",
                     Location = path.ToString(),
                     Command = commands[index],
                     Principal = principal,
