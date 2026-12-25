@@ -126,7 +126,7 @@ public sealed partial class CommandResolver(MachineContext machine, IFileSource 
         }
 
         var body = match.Groups[1].Value.Trim();
-        if (body.StartsWith('"') && body.EndsWith('"') && body.Count(character => character == '"') != 2)
+        if (body.Length > 1 && body.StartsWith('"') && body.EndsWith('"') && body.Count(character => character == '"') != 2)
         {
             body = body[1..^1];
         }
@@ -321,7 +321,8 @@ public sealed partial class CommandResolver(MachineContext machine, IFileSource 
     {
         if (arguments.StartsWith('"'))
         {
-            return $"\"{CommandTokens.First(arguments)}\"";
+            var end = arguments.IndexOf('"', 1);
+            return end < 0 ? arguments : arguments[..(end + 1)];
         }
 
         var comma = arguments.IndexOf(',', StringComparison.Ordinal);
