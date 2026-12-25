@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #f3f6f4;
+  --surface: #ffffff;
+  --sunken: #e8eeeb;
+  --ink: #13231f;
+  --muted: #50625c;
+  --line: #d3ddd8;
+  --brand: #0f5b4c;
+  --critical: #9e0f35;
+  --high: #ea6d20;
+  --review: #837000;
+  --notice: #2b6fc0;
+  --clear: #a9bab3;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: #0e1715;
+  --surface: #16221f;
+  --sunken: #0a1210;
+  --ink: #e6efeb;
+  --muted: #9db1a9;
+  --line: #2a3b36;
+  --brand: #86d5be;
+  --critical: #d93a63;
+  --high: #e57c36;
+  --review: #877800;
+  --notice: #4a90d9;
+  --clear: #53685f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-pine: #13231f;
+  --color-lime: #c9e265;
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-review: var(--review);
+  --color-notice: var(--notice);
+  --color-clear: var(--clear);
+  --animate-sheet-in: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 160ms ease-out;
+
+  @keyframes sheet-in {
+    from {
+      transform: translateX(32px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
